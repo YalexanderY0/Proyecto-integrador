@@ -54,10 +54,19 @@
       padding: 22px;
       border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-      max-width: 820px;
+      max-width: 860px;
     }
     .panel.active { display: block; }
     .hint { color: #64748b; font-size: 14px; }
+    .reminder-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #eff6ff;
+      border-left: 4px solid #1d4ed8;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
     .field { margin-bottom: 14px; }
     label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
     input, select, textarea {
@@ -68,6 +77,8 @@
       border-radius: 6px;
       font-size: 14px;
       box-sizing: border-box;
+      background: #fff;
+      color: #1e293b;
     }
     .btn-save {
       background: #1d4ed8;
@@ -89,6 +100,7 @@
     }
     .btn-accept { background: #16a34a; }
     .btn-reject { background: #dc2626; }
+    .btn-neutral { background: #475569; }
     .status-pill {
       display: inline-block;
       padding: 4px 10px;
@@ -100,6 +112,33 @@
     }
     .status-accepted { background: #dcfce7; color: #166534; }
     .status-pending { background: #fef9c3; color: #854d0e; }
+    .status-rejected { background: #fee2e2; color: #991b1b; }
+    .card-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .role-select-inline {
+      width: auto;
+      max-width: 155px;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
     .chat-box {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
@@ -115,6 +154,15 @@
       border-radius: 6px;
       padding: 10px;
       margin-bottom: 10px;
+    }
+    .chat-form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-input-inline {
+      max-width: 520px;
+      margin: 0;
     }
     .msg-item {
       padding: 6px 8px;
@@ -135,6 +183,7 @@
       border-radius: 8px;
       padding: 14px;
       margin-bottom: 16px;
+      background: #fff;
     }
     .ranking-list {
       margin: 8px 0 0;
@@ -146,6 +195,43 @@
       font-size: 14px;
     }
     .ranking-list li:last-child { border-bottom: none; }
+
+    body.theme-dark { background: #0b1120; color: #e2e8f0; }
+    body.theme-dark header { background: #020617; border-bottom: 1px solid #1e293b; }
+    body.theme-dark nav { background: #0f172a; border-right-color: #1e293b; border-bottom-color: #1e293b; }
+    body.theme-dark .nav-btn { color: #cbd5e1; }
+    body.theme-dark .nav-btn.active, body.theme-dark .nav-btn:hover { background: #1e293b; color: #60a5fa; }
+    body.theme-dark .panel, body.theme-dark .card-box, body.theme-dark .gam-subcard {
+      background: #0f172a; color: #e2e8f0; border-color: #1e293b; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    body.theme-dark .hint { color: #94a3b8; }
+    body.theme-dark .reminder-box { background: #172554; border-left-color: #60a5fa; color: #dbeafe; }
+    body.theme-dark input, body.theme-dark select, body.theme-dark textarea {
+      background: #1e293b; color: #f8fafc; border-color: #334155;
+    }
+    body.theme-dark .chat-box, body.theme-dark .gam-summary-card { background: #111827; border-color: #1e293b; }
+    body.theme-dark .chat-messages { background: #0b1120; border-color: #1e293b; }
+    body.theme-dark .msg-item, body.theme-dark .ranking-list li { border-bottom-color: #1e293b; }
+    body.theme-dark .status-pill { background: #1e293b; color: #e2e8f0; }
+    body.theme-dark .status-accepted { background: #14532d; color: #bbf7d0; }
+    body.theme-dark .status-pending { background: #713f12; color: #fef08a; }
+
+    body.theme-contrast { background: #000000; color: #ffffff; }
+    body.theme-contrast header { background: #000000; color: #ffffff; border-bottom: 2px solid #ffffff; }
+    body.theme-contrast nav, body.theme-contrast .panel, body.theme-contrast .card-box,
+    body.theme-contrast .gam-subcard, body.theme-contrast .gam-summary-card,
+    body.theme-contrast .chat-box, body.theme-contrast .chat-messages {
+      background: #000000; color: #ffffff; border-color: #ffffff; box-shadow: none;
+    }
+    body.theme-contrast .nav-btn { color: #ffffff; }
+    body.theme-contrast .nav-btn.active, body.theme-contrast .nav-btn:hover { background: #ffffff; color: #000000; }
+    body.theme-contrast .reminder-box { background: #000000; color: #ffffff; border-left: 4px solid #ffffff; border-top: 1px solid #ffffff; border-right: 1px solid #ffffff; border-bottom: 1px solid #ffffff; }
+    body.theme-contrast input, body.theme-contrast select, body.theme-contrast textarea {
+      background: #000000; color: #ffffff; border: 2px solid #ffffff;
+    }
+    body.theme-contrast .hint { color: #f8fafc; }
+    body.theme-contrast .status-pill { background: #ffffff; color: #000000; }
+
     @media (max-width: 720px) {
       .layout { flex-direction: column; }
       nav { width: auto; border-right: none; border-bottom: 1px solid #e2e8f0; flex-direction: row; flex-wrap: wrap; }
@@ -185,7 +271,38 @@
 
     const idUsuarioActual = Number(usuario.idUsuario || usuario.id_usuario || 0);
     const idRol = Number(usuario.idRol || usuario.id_rol || 1);
-    const API_BASE_URL = "https://htst658q-8080.use2.devtunnels.ms";
+    const API_BASE_URL = "http://localhost:8080";
+    const clavePreferencias = "unimatch_pref_" + (idUsuarioActual || "anon");
+
+    function aplicarTema(tema) {
+      document.body.classList.remove("theme-dark", "theme-contrast");
+      if (tema === "oscuro") {
+        document.body.classList.add("theme-dark");
+      } else if (tema === "contraste") {
+        document.body.classList.add("theme-contrast");
+      }
+      localStorage.setItem("unimatch_theme", tema || "claro");
+    }
+
+    function cargarPreferenciasGuardadas() {
+      let tema = localStorage.getItem("unimatch_theme") || "claro";
+      let notif = "activas";
+      try {
+        const rawPref = localStorage.getItem(clavePreferencias);
+        if (rawPref) {
+          const parsed = JSON.parse(rawPref);
+          if (parsed.tema) tema = parsed.tema;
+          if (parsed.notif) notif = parsed.notif;
+        }
+      } catch (_) {}
+
+      aplicarTema(tema);
+
+      const temaSelect = document.getElementById("cfgTema");
+      const notifSelect = document.getElementById("cfgNotif");
+      if (temaSelect) temaSelect.value = tema;
+      if (notifSelect) notifSelect.value = notif;
+    }
 
     const nombresRol = {
       1: "Estudiante",
@@ -213,16 +330,32 @@
         <p class="hint" id="perfilEstado"></p>
       `},
       { id: "match", titulo: "Compatibilidad (Match)", roles: [1, 2, 3], html: `
-        <h3>Búsqueda de compatibilidad</h3>
-        <p class="hint">Envía o gestiona solicitudes de estudio con compañeros activos.</p>
+        <h3>Mis matches (Amistades)</h3>
+        <div id="misMatchesLista"><p class="hint">Cargando amistades...</p></div>
+
+        <div class="chat-box" id="matchChatPanel" style="display:none;">
+          <strong id="matchChatTitulo">Chat directo</strong>
+          <div class="chat-messages" id="matchChatMensajes"><p class="hint">Sin mensajes aún.</p></div>
+          <div class="chat-form-row">
+            <input type="text" id="matchChatInput" class="chat-input-inline" placeholder="Escribe un mensaje a tu match..." />
+            <button class="btn-save" id="enviarMatchMsgBtn">Enviar</button>
+          </div>
+          <p class="hint" id="matchChatEstado"></p>
+        </div>
+
+        <h3 style="margin-top:22px;">Compañeros y solicitudes</h3>
+        <p class="hint">Envía solicitudes, cancela las que enviaste o bloquea a un usuario.</p>
         <p class="hint" id="matchEstado"></p>
         <div id="matchesLista"><p class="hint">Cargando compañeros...</p></div>
+
+        <h3 style="margin-top:22px;">Usuarios bloqueados</h3>
+        <div id="bloqueadosLista"><p class="hint">Cargando bloqueados...</p></div>
       `},
       { id: "grupos", titulo: "Grupos y chat", roles: [1, 2, 3], html: `
         <h3>Grupos de estudio y mensajería</h3>
         <p class="hint">Crea un grupo, únete a salas abiertas y chatea con los integrantes.</p>
 
-        <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:16px;">
+        <div class="gam-subcard">
           <strong>Crear nuevo grupo</strong>
           <div class="field" style="margin-top:10px;">
             <label for="nuevoGrupoNombre">Nombre del grupo</label>
@@ -251,11 +384,45 @@
         <div class="chat-box" id="chatPanel" style="display:none;">
           <strong id="chatTitulo">Chat del grupo</strong>
           <div class="chat-messages" id="chatMensajes"><p class="hint">Sin mensajes aún.</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input type="text" id="chatInput" placeholder="Escribe un mensaje..." style="max-width:520px;margin:0;" />
+          <div class="chat-form-row">
+            <input type="text" id="chatInput" class="chat-input-inline" placeholder="Escribe un mensaje..." />
             <button class="btn-save" id="enviarMsgBtn">Enviar</button>
           </div>
           <p class="hint" id="chatEstado"></p>
+        </div>
+      `},
+      { id: "tutoriasEstudiante", titulo: "Tutorías", roles: [1, 2, 3], html: `
+        <h3>¿Qué son las tutorías y cómo funcionan?</h3>
+        <p class="hint">
+          Las <strong>tutorías</strong> son sesiones académicas de repaso, resolución de dudas y acompañamiento en una asignatura, guiadas por un <strong>Tutor</strong> en una fecha, hora y lugar o enlace definidos. Aquí puedes revisar cada tutoría con su recordatorio de fecha y enviar una solicitud para participar.
+        </p>
+
+        <div class="gam-subcard">
+          <strong>Enviar solicitud a una tutoría</strong>
+          <form id="formSolicitarTutoria" style="margin-top:10px;">
+            <div class="field">
+              <label for="selTutoriaSolicitar">Selecciona tutoría y tutor</label>
+              <select id="selTutoriaSolicitar" required>
+                <option value="">Cargando tutorías...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="msgSolicitudTutoria">Mensaje o duda para el tutor</label>
+              <input type="text" id="msgSolicitudTutoria" placeholder="Ej: Quiero repasar normalización y llaves foráneas" />
+            </div>
+            <button type="submit" class="btn-save">Enviar solicitud</button>
+          </form>
+          <p class="hint" id="solTutoriaMsg"></p>
+        </div>
+
+        <div class="gam-subcard">
+          <strong>Tutorías programadas y recordatorio de fecha</strong>
+          <div id="listaTutoriasEst" style="margin-top:10px;"><p class="hint">Cargando tutorías...</p></div>
+        </div>
+
+        <div class="gam-subcard">
+          <strong>Mis solicitudes enviadas</strong>
+          <div id="misSolicitudesTutoria" style="margin-top:10px;"><p class="hint">Cargando solicitudes...</p></div>
         </div>
       `},
       { id: "gamificacion", titulo: "Puntos y calificaciones", roles: [1, 2, 3], html: `
@@ -302,57 +469,52 @@
           </ol>
         </div>
       `},
-      { id: "tutorias", titulo: "Tutorías y recursos", roles: [2, 3], html: `
-        <h3>Gestión de tutorías y material académico</h3>
-        <p class="hint">Como Tutor, programa sesiones de tutoría y publica guías, talleres o enlaces de apoyo por asignatura.</p>
+      { id: "tutorias", titulo: "Gestionar tutorías", roles: [2, 3], html: `
+        <h3>Gestión de tutorías y solicitudes</h3>
+        <p class="hint">Programa sesiones de tutoría en la base de datos y responde solicitudes de estudiantes.</p>
 
         <div class="gam-subcard">
-          <strong>Programar sesión de tutoría</strong>
-          <form id="formTutoria" style="margin-top:10px;">
+          <strong>Programar sesión de tutoría (MySQL)</strong>
+          <form id="formTutoriaDB" style="margin-top:10px;">
             <div class="field">
-              <label for="tutAsignatura">Asignatura</label>
-              <select id="tutAsignatura">
-                <option value="Fundamentos de Programación">Fundamentos de Programación</option>
-                <option value="Cálculo Diferencial">Cálculo Diferencial</option>
-                <option value="Bases de Datos" selected>Bases de Datos</option>
-                <option value="Ingeniería de Software">Ingeniería de Software</option>
-                <option value="Programación Orientada a Objetos">Programación Orientada a Objetos</option>
+              <label for="tutAsigDB">Asignatura</label>
+              <select id="tutAsigDB">
+                <option value="1">Fundamentos de Programación</option>
+                <option value="2">Cálculo Diferencial</option>
+                <option value="3" selected>Bases de Datos</option>
+                <option value="4">Ingeniería de Software</option>
+                <option value="5">Programación Orientada a Objetos</option>
               </select>
             </div>
             <div class="field">
-              <label for="tutFechaHora">Fecha y horario</label>
-              <input type="text" id="tutFechaHora" placeholder="Ej: Jueves 4:00 PM - 5:30 PM" required />
+              <label for="tutFechaDB">Fecha de sesión</label>
+              <input type="date" id="tutFechaDB" required />
             </div>
             <div class="field">
-              <label for="tutTema">Tema o dinámica</label>
-              <input type="text" id="tutTema" placeholder="Ej: Consultas JOIN y normalización" required />
+              <label for="tutHoraDB">Hora de inicio</label>
+              <input type="time" id="tutHoraDB" value="15:00" required />
+            </div>
+            <div class="field">
+              <label for="tutTemaDB">Tema</label>
+              <input type="text" id="tutTemaDB" placeholder="Ej: Consultas JOIN y normalización" required />
+            </div>
+            <div class="field">
+              <label for="tutLugarDB">Enlace o lugar</label>
+              <input type="text" id="tutLugarDB" placeholder="https://meet.example.com/... o Sala 2" required />
             </div>
             <button type="submit" class="btn-save">Guardar tutoría</button>
           </form>
-          <p class="hint" id="tutEstado"></p>
-          <div id="listaTutorias" style="margin-top:12px;"></div>
+          <p class="hint" id="tutEstadoDB"></p>
         </div>
 
         <div class="gam-subcard">
-          <strong>Publicar recurso o material de apoyo</strong>
-          <form id="formRecurso" style="margin-top:10px;">
-            <div class="field">
-              <label for="recTitulo">Título del material</label>
-              <input type="text" id="recTitulo" placeholder="Ej: Guía práctica de SQL" required />
-            </div>
-            <div class="field">
-              <label for="recEnlace">Enlace o referencia</label>
-              <input type="text" id="recEnlace" placeholder="https://... o Salón / Carpeta" required />
-            </div>
-            <button type="submit" class="btn-save">Publicar recurso</button>
-          </form>
-          <p class="hint" id="recEstado"></p>
-          <div id="listaRecursos" style="margin-top:12px;"></div>
+          <strong>Solicitudes recibidas de estudiantes</strong>
+          <div id="solicitudesRecibidasTutoria" style="margin-top:10px;"><p class="hint">Cargando solicitudes...</p></div>
         </div>
       `},
       { id: "adminUsuarios", titulo: "Moderación de usuarios", roles: [3], html: `
         <h3>Moderación de cuentas y roles</h3>
-        <p class="hint">Gestiona directamente los usuarios en la base de datos: crea cuentas, cambia roles o estados y elimina registros.</p>
+        <p class="hint">Gestiona directamente los usuarios en la base de datos: crea cuentas con contraseña, cambia roles o estados y elimina registros.</p>
 
         <div class="gam-subcard">
           <strong>Registrar o actualizar cuenta en la base de datos</strong>
@@ -364,6 +526,10 @@
             <div class="field">
               <label for="admCorreo">Correo institucional</label>
               <input type="email" id="admCorreo" placeholder="estudiante@uniajc.edu.co" required />
+            </div>
+            <div class="field">
+              <label for="admClave">Contraseña inicial</label>
+              <input type="password" id="admClave" placeholder="Mínimo 6 caracteres (por defecto: 123456)" />
             </div>
             <div class="field">
               <label for="admRol">Rol asignado</label>
@@ -387,8 +553,13 @@
         </div>
       `},
       { id: "adminCatalogo", titulo: "Catálogo y supervisión", roles: [3], html: `
-        <h3>Asignaturas, grupos y supervisión</h3>
-        <p class="hint">Gestiona el catálogo de asignaturas directamente en la base de datos MySQL y revisa la actividad general.</p>
+        <h3>Supervisión de tutorías y catálogo de asignaturas</h3>
+        <p class="hint">Revisa qué tutorías tienen los tutores y con qué estudiantes, y administra asignaturas en MySQL.</p>
+
+        <div class="gam-subcard">
+          <strong>Tutorías activas, tutores y estudiantes asignados/solicitantes</strong>
+          <div id="listaAdminTutorias" style="margin-top:10px;"><p class="hint">Cargando supervisión de tutorías...</p></div>
+        </div>
 
         <div class="gam-subcard">
           <strong>Agregar asignatura al catálogo</strong>
@@ -418,14 +589,15 @@
       { id: "config", titulo: "Configuración", roles: [1, 2, 3], html: `
         <h3>Configuración de cuenta y preferencias</h3>
         <div class="field">
-          <label>Tema de visualización</label>
+          <label for="cfgTema">Tema de visualización</label>
           <select id="cfgTema">
             <option value="claro">Claro</option>
+            <option value="oscuro">Oscuro</option>
             <option value="contraste">Alto contraste</option>
           </select>
         </div>
         <div class="field">
-          <label>Recordatorios de estudio y tutorías</label>
+          <label for="cfgNotif">Recordatorios de estudio y tutorías</label>
           <select id="cfgNotif">
             <option value="activas">Activadas</option>
             <option value="pausadas">Pausadas</option>
@@ -457,6 +629,12 @@
         document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
         btn.classList.add("active");
         panel.classList.add("active");
+        if (sec.id === "tutoriasEstudiante") {
+          cargarTutoriasEstudiante();
+        }
+        if (sec.id === "tutorias") {
+          cargarSolicitudesTutor();
+        }
         if (sec.id === "gamificacion") {
           cargarGamificacion();
         }
@@ -464,6 +642,7 @@
           cargarAdminUsuariosDB();
         }
         if (sec.id === "adminCatalogo") {
+          cargarAdminTutorias();
           cargarAdminAsignaturasDB();
         }
       });
@@ -471,6 +650,15 @@
       navEl.appendChild(btn);
       panelsEl.appendChild(panel);
     });
+
+    cargarPreferenciasGuardadas();
+
+    const cfgTemaSelect = document.getElementById("cfgTema");
+    if (cfgTemaSelect) {
+      cfgTemaSelect.addEventListener("change", (e) => {
+        aplicarTema(e.target.value);
+      });
+    }
 
     async function cargarPerfil() {
       const estadoEl = document.getElementById("perfilEstado");
@@ -532,6 +720,75 @@
       });
     }
 
+    let amigoChatActivoId = null;
+
+    window.abrirChatMatch = async function(idAmigo, nombreAmigo) {
+      amigoChatActivoId = idAmigo;
+      const panel = document.getElementById("matchChatPanel");
+      const titulo = document.getElementById("matchChatTitulo");
+      if (panel) panel.style.display = "block";
+      if (titulo) titulo.textContent = `Chat con ${nombreAmigo}`;
+      await cargarMensajesMatch(idAmigo);
+    };
+
+    async function cargarMensajesMatch(idAmigo) {
+      const box = document.getElementById("matchChatMensajes");
+      if (!box || !idUsuarioActual || !idAmigo) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/mensajes?idUsuario=${encodeURIComponent(idUsuarioActual)}&idAmigo=${encodeURIComponent(idAmigo)}`);
+        const msgs = await res.json();
+        if (!res.ok) {
+          box.innerHTML = `<p class="hint">${msgs.error || "No se pudieron cargar los mensajes."}</p>`;
+          return;
+        }
+        if (!Array.isArray(msgs) || msgs.length === 0) {
+          box.innerHTML = `<p class="hint">Aún no hay mensajes con este match.</p>`;
+          return;
+        }
+        box.innerHTML = msgs.map(m => `
+          <div class="msg-item">
+            <strong>${m.emisor}</strong> <span class="hint">(${m.fechaEnvio})</span><br/>
+            <span>${m.contenido}</span>
+          </div>
+        `).join("");
+        box.scrollTop = box.scrollHeight;
+      } catch (err) {
+        box.innerHTML = `<p class="hint">Error al cargar chat: ${err.message}</p>`;
+      }
+    }
+
+    const enviarMatchMsgBtn = document.getElementById("enviarMatchMsgBtn");
+    if (enviarMatchMsgBtn) {
+      enviarMatchMsgBtn.addEventListener("click", async () => {
+        const input = document.getElementById("matchChatInput");
+        const estadoEl = document.getElementById("matchChatEstado");
+        const contenido = input.value.trim();
+        if (!amigoChatActivoId || !contenido) return;
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/mensajes`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              idEmisor: idUsuarioActual,
+              idReceptor: amigoChatActivoId,
+              contenido
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            if (estadoEl) estadoEl.textContent = data.error || "No se envió el mensaje.";
+            return;
+          }
+          input.value = "";
+          if (estadoEl) estadoEl.textContent = "";
+          await cargarMensajesMatch(amigoChatActivoId);
+        } catch (err) {
+          if (estadoEl) estadoEl.textContent = "Error al enviar mensaje: " + err.message;
+        }
+      });
+    }
+
     window.enviarSolicitud = async function(idDestino, compatibilidad) {
       const estadoEl = document.getElementById("matchEstado");
       try {
@@ -566,33 +823,88 @@
         });
         const data = await res.json();
         if (estadoEl) estadoEl.textContent = data.mensaje || data.error || "Estado actualizado.";
+        if (res.ok && (estado === "CANCELADO" || estado === "BLOQUEADO") && amigoChatActivoId === idCandidato) {
+          amigoChatActivoId = null;
+          const panel = document.getElementById("matchChatPanel");
+          if (panel) panel.style.display = "none";
+        }
         await cargarMatches();
       } catch (err) {
         if (estadoEl) estadoEl.textContent = "Error al actualizar solicitud: " + err.message;
       }
     };
 
+    window.cancelarAmistadMatch = async function(idCandidato, nombreUsuario) {
+      if (!confirm(`¿Seguro que deseas cancelar tu amistad con ${nombreUsuario}?`)) return;
+      await window.responderSolicitud(idCandidato, "CANCELADO");
+    };
+
+    window.desbloquearUsuarioMatch = async function(idCandidato, nombreUsuario) {
+      if (!confirm(`¿Seguro que deseas desbloquear a ${nombreUsuario}?`)) return;
+      await window.responderSolicitud(idCandidato, "CANCELADO");
+    };
+
+    window.cancelarSolicitudMatch = async function(idDestino) {
+      const estadoEl = document.getElementById("matchEstado");
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/matches`, {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idSolicitante: idUsuarioActual,
+            idDestino
+          })
+        });
+        const data = await res.json();
+        if (estadoEl) estadoEl.textContent = data.mensaje || data.error || "Solicitud cancelada.";
+        await cargarMatches();
+      } catch (err) {
+        if (estadoEl) estadoEl.textContent = "Error al cancelar solicitud: " + err.message;
+      }
+    };
+
+    window.bloquearUsuarioMatch = async function(idCandidato, nombreUsuario) {
+      const estadoEl = document.getElementById("matchEstado");
+      if (!confirm(`¿Seguro que deseas bloquear a ${nombreUsuario}?`)) return;
+      await window.responderSolicitud(idCandidato, "BLOQUEADO");
+      if (estadoEl) estadoEl.textContent = `Bloqueaste a ${nombreUsuario}.`;
+    };
+
     function renderAccionesMatch(m) {
+      const nombreEscapado = String(m.nombre || "").replace(/'/g, "\\'");
+      const btnBloquear = `<button class="btn-action btn-reject" onclick="bloquearUsuarioMatch(${m.idUsuario}, '${nombreEscapado}')">Bloquear</button>`;
+
       if (m.estadoMatch === "ACEPTADO") {
-        return `<span class="status-pill status-accepted">Match aceptado</span>`;
+        return `
+          <button class="btn-action btn-accept" onclick="abrirChatMatch(${m.idUsuario}, '${nombreEscapado}')">Chatear</button>
+          <button class="btn-action btn-neutral" onclick="cancelarAmistadMatch(${m.idUsuario}, '${nombreEscapado}')">Cancelar amistad</button>
+          ${btnBloquear}
+        `;
       }
       if (m.estadoMatch === "PENDIENTE") {
         if (Number(m.idSolicitante) === idUsuarioActual) {
-          return `<span class="status-pill status-pending">Solicitud enviada (Pendiente)</span>`;
+          return `
+            <span class="status-pill status-pending">Solicitud enviada (Pendiente)</span>
+            <button class="btn-action" onclick="cancelarSolicitudMatch(${m.idUsuario})">Cancelar solicitud</button>
+            ${btnBloquear}
+          `;
         }
         return `
           <button class="btn-action btn-accept" onclick="responderSolicitud(${m.idUsuario}, 'ACEPTADO')">Aceptar</button>
           <button class="btn-action btn-reject" onclick="responderSolicitud(${m.idUsuario}, 'RECHAZADO')">Rechazar</button>
+          ${btnBloquear}
         `;
       }
-      if (m.estadoMatch === "RECHAZADO") {
-        return `<span class="status-pill">Rechazada</span>`;
-      }
-      return `<button class="btn-action" onclick="enviarSolicitud(${m.idUsuario}, ${Math.round(m.compatibilidad || 80)})">Enviar solicitud</button>`;
+      return `
+        <button class="btn-action" onclick="enviarSolicitud(${m.idUsuario}, ${Math.round(m.compatibilidad || 80)})">Enviar solicitud</button>
+        ${btnBloquear}
+      `;
     }
 
     async function cargarMatches() {
       const contenedor = document.getElementById("matchesLista");
+      const misMatchesCont = document.getElementById("misMatchesLista");
+      const bloqueadosCont = document.getElementById("bloqueadosLista");
       if (!contenedor || !idUsuarioActual) return;
 
       try {
@@ -600,22 +912,73 @@
         const lista = await res.json();
         if (!res.ok) {
           contenedor.innerHTML = `<p class="hint">${lista.error || "No se pudieron cargar los matches."}</p>`;
+          if (misMatchesCont) misMatchesCont.innerHTML = `<p class="hint">No se pudieron cargar tus amistades.</p>`;
+          if (bloqueadosCont) bloqueadosCont.innerHTML = `<p class="hint">No se pudieron cargar los bloqueados.</p>`;
           return;
         }
         window._adminUsuariosCache = Array.isArray(lista) ? lista : [];
         if (!Array.isArray(lista) || lista.length === 0) {
           contenedor.innerHTML = `<p class="hint">No hay otros compañeros activos por el momento.</p>`;
+          if (misMatchesCont) misMatchesCont.innerHTML = `<p class="hint">Aún no tienes matches aceptados.</p>`;
+          if (bloqueadosCont) bloqueadosCont.innerHTML = `<p class="hint">No tienes usuarios bloqueados.</p>`;
           return;
         }
 
-        contenedor.innerHTML = lista.map(m => `
-          <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:10px;">
-            <strong>${m.nombre}</strong> <span class="hint">(${m.correoInst})</span><br/>
-            <span class="hint">Carrera: ${m.carrera} | Semestre: ${m.semestre} | Puntos: ${m.puntos} (Nivel ${m.nivel})</span>
-            ${m.biografia ? `<p style="margin:6px 0 8px;font-size:14px;">${m.biografia}</p>` : "<br/>"}
-            <div style="margin-top:6px;">${renderAccionesMatch(m)}</div>
-          </div>
-        `).join("");
+        const amistades = lista.filter(m => m.estadoMatch === "ACEPTADO");
+        const bloqueados = lista.filter(m => m.estadoMatch === "BLOQUEADO");
+        const disponibles = lista.filter(m => m.estadoMatch !== "BLOQUEADO");
+
+        if (misMatchesCont) {
+          misMatchesCont.innerHTML = amistades.length
+            ? amistades.map(m => {
+                const nombreEscapado = String(m.nombre || "").replace(/'/g, "\\'");
+                return `
+                  <div class="card-box card-row">
+                    <div>
+                      <strong>${m.nombre}</strong> <span class="hint">(${m.correoInst})</span><br/>
+                      <span class="hint">Carrera: ${m.carrera} | Semestre: ${m.semestre}</span>
+                    </div>
+                    <div class="card-actions">
+                      <button class="btn-action btn-accept" onclick="abrirChatMatch(${m.idUsuario}, '${nombreEscapado}')">Chatear</button>
+                      <button class="btn-action btn-neutral" onclick="cancelarAmistadMatch(${m.idUsuario}, '${nombreEscapado}')">Cancelar amistad</button>
+                      <button class="btn-action btn-reject" onclick="bloquearUsuarioMatch(${m.idUsuario}, '${nombreEscapado}')">Bloquear</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            : `<p class="hint">Aún no tienes matches aceptados.</p>`;
+        }
+
+        contenedor.innerHTML = disponibles.length
+          ? disponibles.map(m => `
+              <div class="card-box">
+                <strong>${m.nombre}</strong> <span class="hint">(${m.correoInst})</span><br/>
+                <span class="hint">Carrera: ${m.carrera} | Semestre: ${m.semestre} | Puntos: ${m.puntos} (Nivel ${m.nivel})</span>
+                ${m.biografia ? `<p style="margin:6px 0 8px;font-size:14px;">${m.biografia}</p>` : "<br/>"}
+                <div style="margin-top:6px;">${renderAccionesMatch(m)}</div>
+              </div>
+            `).join("")
+          : `<p class="hint">No hay otros compañeros disponibles por el momento.</p>`;
+
+        if (bloqueadosCont) {
+          bloqueadosCont.innerHTML = bloqueados.length
+            ? bloqueados.map(m => {
+                const nombreEscapado = String(m.nombre || "").replace(/'/g, "\\'");
+                return `
+                  <div class="card-box card-row">
+                    <div>
+                      <strong>${m.nombre}</strong> <span class="hint">(${m.correoInst})</span><br/>
+                      <span class="hint">Carrera: ${m.carrera} | Semestre: ${m.semestre}</span>
+                    </div>
+                    <div class="card-actions">
+                      <span class="status-pill">Bloqueado</span>
+                      <button class="btn-action btn-accept" onclick="desbloquearUsuarioMatch(${m.idUsuario}, '${nombreEscapado}')">Desbloquear</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            : `<p class="hint">No tienes usuarios bloqueados.</p>`;
+        }
       } catch (err) {
         contenedor.innerHTML = `<p class="hint">Error al cargar matches: ${err.message}</p>`;
       }
@@ -694,9 +1057,9 @@
             ? `<span class="status-pill status-accepted">Miembro</span>`
             : `<button class="btn-action" onclick="unirseGrupo(${g.idGrupo})">Unirme</button>`;
           return `
-            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-bottom:10px;">
+            <div class="card-box">
               <strong>${g.nombreGrupo}</strong> <span class="status-pill">${g.estado}</span><br/>
-              <span class="hint">Materia: ${g.materia} | Líder: ${g.lider} | Cupo: ${g.integrantes}/${g.cupoMaximo}</span>
+              <span class="hint">Materia: ${g.nombreMateria} | Líder: ${g.lider} | Cupo: ${g.integrantes}/${g.cupoMaximo}</span>
               <div style="margin-top:8px;">
                 ${btnUnion}
                 <button class="btn-action btn-accept" onclick="abrirChatGrupo(${g.idGrupo}, '${nombreEscapado}')">Abrir chat</button>
@@ -772,6 +1135,263 @@
           if (estadoEl) estadoEl.textContent = "Error al enviar mensaje: " + err.message;
         }
       });
+    }
+
+    window.solicitarTutoriaRapida = async function(idTutoria) {
+      const msgEl = document.getElementById("solTutoriaMsg");
+      const mensajeInput = document.getElementById("msgSolicitudTutoria");
+      const mensaje = mensajeInput ? mensajeInput.value.trim() : "";
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/tutorias/solicitud`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            idTutoria,
+            idEstudiante: idUsuarioActual,
+            mensaje
+          })
+        });
+        const data = await res.json();
+        if (msgEl) msgEl.textContent = data.mensaje || data.error || "Solicitud enviada.";
+        if (res.ok && mensajeInput) mensajeInput.value = "";
+        await cargarTutoriasEstudiante();
+      } catch (err) {
+        if (msgEl) msgEl.textContent = "Error al enviar solicitud: " + err.message;
+      }
+    };
+
+    async function cargarTutoriasEstudiante() {
+      const listaEl = document.getElementById("listaTutoriasEst");
+      const selectEl = document.getElementById("selTutoriaSolicitar");
+      const misSolEl = document.getElementById("misSolicitudesTutoria");
+      if (!listaEl || !idUsuarioActual) return;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/tutorias?idUsuario=${encodeURIComponent(idUsuarioActual)}`);
+        const tutorias = await res.json();
+        if (!res.ok || !Array.isArray(tutorias)) {
+          listaEl.innerHTML = `<p class="hint">${tutorias.error || "No se pudieron cargar las tutorías."}</p>`;
+          return;
+        }
+
+        const solicitables = tutorias.filter(t => Number(t.idTutor) !== idUsuarioActual);
+
+        if (selectEl) {
+          selectEl.innerHTML = solicitables.length
+            ? solicitables.map(t => `<option value="${t.idTutoria}">${t.nombreMateria} — ${t.tema} (Tutor: ${t.nombreTutor} | ${t.fechaSesion} ${t.horaInicio})</option>`).join("")
+            : `<option value="">No hay tutorías de otros tutores disponibles para solicitar</option>`;
+        }
+
+        listaEl.innerHTML = tutorias.length
+          ? tutorias.map(t => {
+              const esPropia = Number(t.idTutor) === idUsuarioActual;
+              let accionHtml = "";
+              if (esPropia) {
+                accionHtml = `<span class="status-pill">Tu tutoría (no aplica auto-solicitud)</span>`;
+              } else if (t.estadoSolicitud) {
+                const claseEst = t.estadoSolicitud === "ACEPTADA"
+                  ? "status-accepted"
+                  : t.estadoSolicitud === "RECHAZADA"
+                    ? "status-rejected"
+                    : "status-pending";
+                accionHtml = `<span class="status-pill ${claseEst}">${t.estadoSolicitud}</span>`;
+              } else {
+                accionHtml = `<button type="button" class="btn-action btn-accept" onclick="solicitarTutoriaRapida(${t.idTutoria})">Enviar solicitud</button>`;
+              }
+
+              return `
+                <div class="card-box card-row">
+                  <div style="flex:1; min-width:260px;">
+                    <strong>${t.tema}</strong> <span class="status-pill">${t.nombreMateria}</span><br/>
+                    <span class="hint">Sesión de refuerzo guiada por el tutor <strong>${t.nombreTutor}</strong> (${t.correoTutor})</span>
+                    <div class="reminder-box">
+                      <strong>Recordatorio de fecha:</strong> ${t.fechaSesion} a las ${t.horaInicio} | <strong>Lugar / enlace:</strong> ${t.lugar || "Por confirmar"}
+                    </div>
+                  </div>
+                  <div class="card-actions">${accionHtml}</div>
+                </div>
+              `;
+            }).join("")
+          : `<p class="hint">No hay tutorías registradas en la base de datos.</p>`;
+
+        if (misSolEl) {
+          const resSol = await fetch(`${API_BASE_URL}/api/tutorias/solicitud?idEstudiante=${encodeURIComponent(idUsuarioActual)}`);
+          const sols = await resSol.json();
+          if (resSol.ok && Array.isArray(sols)) {
+            misSolEl.innerHTML = sols.length
+              ? sols.map(s => `
+                  <div class="card-box card-row">
+                    <div>
+                      <strong>${s.tema}</strong> <span class="hint">(${s.nombreMateria} — Tutor: ${s.nombreTutor})</span><br/>
+                      <span class="hint">Recordatorio: ${s.fechaSesion} a las ${s.horaInicio}${s.mensaje ? " | Mensaje: " + s.mensaje : ""}</span>
+                    </div>
+                    <span class="status-pill ${s.estado === "ACEPTADA" ? "status-accepted" : s.estado === "RECHAZADA" ? "status-rejected" : "status-pending"}">${s.estado}</span>
+                  </div>
+                `).join("")
+              : `<p class="hint">Aún no has enviado solicitudes de tutoría.</p>`;
+          }
+        }
+      } catch (err) {
+        listaEl.innerHTML = `<p class="hint">Error al cargar tutorías: ${err.message}</p>`;
+      }
+    }
+
+    const formSolicitarTutoria = document.getElementById("formSolicitarTutoria");
+    if (formSolicitarTutoria) {
+      formSolicitarTutoria.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const idTutoria = Number(document.getElementById("selTutoriaSolicitar").value);
+        const mensaje = document.getElementById("msgSolicitudTutoria").value.trim();
+        const msgEl = document.getElementById("solTutoriaMsg");
+        if (!idTutoria) return;
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/tutorias/solicitud`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              idTutoria,
+              idEstudiante: idUsuarioActual,
+              mensaje
+            })
+          });
+          const data = await res.json();
+          if (msgEl) msgEl.textContent = data.mensaje || data.error || "Solicitud enviada.";
+          if (res.ok) {
+            document.getElementById("msgSolicitudTutoria").value = "";
+            await cargarTutoriasEstudiante();
+          }
+        } catch (err) {
+          if (msgEl) msgEl.textContent = "Error al enviar solicitud: " + err.message;
+        }
+      });
+    }
+
+    window.responderSolicitudTutoria = async function(idSolicitud, estado) {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/tutorias/solicitud`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idSolicitud, estado })
+        });
+        const data = await res.json();
+        const estEl = document.getElementById("tutEstadoDB");
+        if (estEl) estEl.textContent = data.mensaje || data.error || "Actualizado.";
+        await cargarSolicitudesTutor();
+      } catch (err) {
+        const estEl = document.getElementById("tutEstadoDB");
+        if (estEl) estEl.textContent = "Error al responder solicitud: " + err.message;
+      }
+    };
+
+    async function cargarSolicitudesTutor() {
+      const cont = document.getElementById("solicitudesRecibidasTutoria");
+      if (!cont || !idUsuarioActual) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/tutorias/solicitud?idTutor=${encodeURIComponent(idUsuarioActual)}`);
+        const lista = await res.json();
+        if (!res.ok || !Array.isArray(lista)) {
+          cont.innerHTML = `<p class="hint">${lista.error || "No se pudieron cargar las solicitudes."}</p>`;
+          return;
+        }
+        cont.innerHTML = lista.length
+          ? lista.map(s => `
+              <div class="card-box card-row">
+                <div>
+                  <strong>${s.nombreEstudiante}</strong> <span class="hint">(${s.correoEstudiante})</span><br/>
+                  <span class="hint">Tutoría: ${s.tema} (${s.nombreMateria}) | Recordatorio: ${s.fechaSesion} ${s.horaInicio}</span>
+                  ${s.mensaje ? `<br/><span style="font-size:13px;">Mensaje: ${s.mensaje}</span>` : ""}
+                </div>
+                <div class="card-actions">
+                  <span class="status-pill ${s.estado === "ACEPTADA" ? "status-accepted" : s.estado === "RECHAZADA" ? "status-rejected" : "status-pending"}">${s.estado}</span>
+                  <button type="button" class="btn-action btn-accept" onclick="responderSolicitudTutoria(${s.idSolicitud}, 'ACEPTADA')">Aceptar</button>
+                  <button type="button" class="btn-action btn-reject" onclick="responderSolicitudTutoria(${s.idSolicitud}, 'RECHAZADA')">Rechazar</button>
+                </div>
+              </div>
+            `).join("")
+          : `<p class="hint">No hay solicitudes de estudiantes para tus tutorías.</p>`;
+      } catch (err) {
+        cont.innerHTML = `<p class="hint">Error al cargar solicitudes: ${err.message}</p>`;
+      }
+    }
+
+    const formTutoriaDB = document.getElementById("formTutoriaDB");
+    if (formTutoriaDB) {
+      formTutoriaDB.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const idAsignatura = Number(document.getElementById("tutAsigDB").value || 3);
+        const fechaSesion = document.getElementById("tutFechaDB").value;
+        const horaInicio = document.getElementById("tutHoraDB").value;
+        const tema = document.getElementById("tutTemaDB").value.trim();
+        const lugar = document.getElementById("tutLugarDB").value.trim();
+        const estEl = document.getElementById("tutEstadoDB");
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/tutorias`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              idTutor: idUsuarioActual,
+              idAsignatura,
+              tema,
+              fechaSesion,
+              horaInicio,
+              lugar
+            })
+          });
+          const data = await res.json();
+          if (estEl) estEl.textContent = data.mensaje || data.error || "Listo.";
+          if (res.ok) {
+            formTutoriaDB.reset();
+            await cargarSolicitudesTutor();
+            await cargarTutoriasEstudiante();
+          }
+        } catch (err) {
+          if (estEl) estEl.textContent = "Error al guardar tutoría: " + err.message;
+        }
+      });
+    }
+
+    async function cargarAdminTutorias() {
+      const cont = document.getElementById("listaAdminTutorias");
+      if (!cont) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/admin/tutorias`);
+        const rows = await res.json();
+        if (!res.ok || !Array.isArray(rows)) {
+          cont.innerHTML = `<p class="hint">${rows.error || "No se pudieron cargar las tutorías."}</p>`;
+          return;
+        }
+        if (rows.length === 0) {
+          cont.innerHTML = `<p class="hint">No hay tutorías registradas en la base de datos.</p>`;
+          return;
+        }
+
+        cont.innerHTML = rows.map(r => {
+          const tieneEstudiante = r.nombreEstudiante && r.nombreEstudiante.trim() !== "";
+          const estClase = r.estadoSolicitud === "ACEPTADA"
+            ? "status-accepted"
+            : r.estadoSolicitud === "RECHAZADA"
+              ? "status-rejected"
+              : "status-pending";
+          return `
+            <div class="card-box card-row">
+              <div>
+                <strong>${r.tema}</strong> <span class="status-pill">${r.nombreMateria}</span><br/>
+                <span class="hint">Tutor: <strong>${r.nombreTutor}</strong> (${r.correoTutor}) | Recordatorio: ${r.fechaSesion} ${r.horaInicio} | Lugar: ${r.lugar || "N/A"}</span><br/>
+                <span style="font-size:13px;">${tieneEstudiante
+                  ? `Estudiante: <strong>${r.nombreEstudiante}</strong> (${r.correoEstudiante})${r.mensajeSolicitud ? " — " + r.mensajeSolicitud : ""}`
+                  : `<span class="hint">Sin estudiantes solicitantes aún</span>`}</span>
+              </div>
+              <div>
+                <span class="status-pill ${estClase}">${r.estadoSolicitud || "SIN_SOLICITUD"}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        cont.innerHTML = `<p class="hint">Error al cargar supervisión de tutorías: ${err.message}</p>`;
+      }
     }
 
     async function cargarGamificacion() {
@@ -857,90 +1477,6 @@
       });
     }
 
-    const claveTutorias = "unimatch_tutorias_" + (idUsuarioActual || "anon");
-    const claveRecursos = "unimatch_recursos_" + (idUsuarioActual || "anon");
-
-    function leerListaLocal(clave) {
-      try {
-        const data = JSON.parse(localStorage.getItem(clave) || "[]");
-        return Array.isArray(data) ? data : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function guardarListaLocal(clave, lista) {
-      localStorage.setItem(clave, JSON.stringify(lista));
-    }
-
-    function renderTutoriasYRecursos() {
-      const listaTutEl = document.getElementById("listaTutorias");
-      const listaRecEl = document.getElementById("listaRecursos");
-
-      if (listaTutEl) {
-        const tutorias = leerListaLocal(claveTutorias);
-        listaTutEl.innerHTML = tutorias.length
-          ? tutorias.map(t => `
-              <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;">
-                <strong>${t.asignatura}</strong> — <span class="hint">${t.fechaHora}</span><br/>
-                <span style="font-size:14px;">${t.tema}</span>
-              </div>
-            `).join("")
-          : `<p class="hint">Aún no has programado tutorías.</p>`;
-      }
-
-      if (listaRecEl) {
-        const recursos = leerListaLocal(claveRecursos);
-        listaRecEl.innerHTML = recursos.length
-          ? recursos.map(r => `
-              <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;">
-                <strong>${r.titulo}</strong><br/>
-                <span class="hint">${r.enlace}</span>
-              </div>
-            `).join("")
-          : `<p class="hint">Aún no has publicado recursos.</p>`;
-      }
-    }
-
-    const formTutoria = document.getElementById("formTutoria");
-    if (formTutoria) {
-      formTutoria.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const asignatura = document.getElementById("tutAsignatura").value;
-        const fechaHora = document.getElementById("tutFechaHora").value.trim();
-        const tema = document.getElementById("tutTema").value.trim();
-        const estadoEl = document.getElementById("tutEstado");
-        if (!fechaHora || !tema) return;
-
-        const actual = leerListaLocal(claveTutorias);
-        actual.unshift({ asignatura, fechaHora, tema });
-        guardarListaLocal(claveTutorias, actual);
-
-        formTutoria.reset();
-        if (estadoEl) estadoEl.textContent = "Tutoría guardada.";
-        renderTutoriasYRecursos();
-      });
-    }
-
-    const formRecurso = document.getElementById("formRecurso");
-    if (formRecurso) {
-      formRecurso.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const titulo = document.getElementById("recTitulo").value.trim();
-        const enlace = document.getElementById("recEnlace").value.trim();
-        const estadoEl = document.getElementById("recEstado");
-        if (!titulo || !enlace) return;
-
-        const actual = leerListaLocal(claveRecursos);
-        actual.unshift({ titulo, enlace });
-        guardarListaLocal(claveRecursos, actual);
-
-        formRecurso.reset();
-        if (estadoEl) estadoEl.textContent = "Recurso publicado.";
-        renderTutoriasYRecursos();
-      });
-    }
-
     async function cargarAdminUsuariosDB() {
       const cont = document.getElementById("listaAdminUsuarios");
       if (!cont) return;
@@ -967,14 +1503,14 @@
             : `<button type="button" class="btn-action btn-reject" onclick="borrarAdminUsuarioDB(${u.idUsuario}, '${u.correoInst.replace(/'/g, "\\'")}')">Borrar</button>`;
 
           return `
-            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div class="card-box card-row">
               <div>
                 <strong>${u.nombre}</strong> <span class="hint">(${u.correoInst})</span>
                 <span class="${pillClass}">${etiquetaEstado}</span><br/>
                 <span class="hint">ID: ${u.idUsuario} | Rol: ${nombresRol[u.idRol] || u.idRol} | Puntos: ${u.puntos}</span>
               </div>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <select aria-label="Rol de ${u.correoInst}" onchange="cambiarRolAdminUsuarioDB(${u.idUsuario}, '${u.correoInst.replace(/'/g, "\\'")}', '${String(u.nombre || '').replace(/'/g, "\\'")}', Number(this.value), ${Number(u.activo)})" style="width:auto;max-width:155px;padding:5px 8px;font-size:12px;">
+              <div class="card-actions">
+                <select aria-label="Rol de ${u.correoInst}" class="role-select-inline" onchange="cambiarRolAdminUsuarioDB(${u.idUsuario}, '${u.correoInst.replace(/'/g, "\\'")}', '${String(u.nombre || '').replace(/'/g, "\\'")}', Number(this.value), ${Number(u.activo)})">
                   <option value="1" ${Number(u.idRol) === 1 ? "selected" : ""}>1 — Estudiante</option>
                   <option value="2" ${Number(u.idRol) === 2 ? "selected" : ""}>2 — Tutor</option>
                   <option value="3" ${Number(u.idRol) === 3 ? "selected" : ""}>3 — Administrador</option>
@@ -1048,18 +1584,16 @@
         e.preventDefault();
         const nombre = document.getElementById("admNombre").value.trim();
         const correoInst = document.getElementById("admCorreo").value.trim();
+        const claveRaw = document.getElementById("admClave").value;
+        const clave = claveRaw.trim() ? claveRaw : "123456";
         let idRolNuevo = Number(document.getElementById("admRol").value || 1);
         const activo = Number(document.getElementById("admEstado").value);
         const msgEl = document.getElementById("admUsuarioMsg");
         if (!correoInst) return;
 
-        const existente = (window._adminUsuariosCache || []).find(
-          item => String(item.correoInst || "").toLowerCase() === correoInst.toLowerCase()
-        );
-        if (existente && Number(existente.idRol) !== 1 && idRolNuevo === 1) {
-          if (!confirm(`La cuenta ${correoInst} ya tiene rol ${existente.idRol}. ¿Seguro que deseas cambiarla a rol 1 (Estudiante)?`)) {
-            idRolNuevo = Number(existente.idRol);
-          }
+        if (clave.length < 6) {
+          if (msgEl) msgEl.textContent = "La contraseña debe tener al menos 6 caracteres.";
+          return;
         }
 
         if (msgEl) msgEl.textContent = "Guardando en MySQL...";
@@ -1067,7 +1601,13 @@
           const res = await fetch(`${API_BASE_URL}/api/admin/usuarios`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nombre, correoInst, idRol: idRolNuevo, activo })
+            body: JSON.stringify({
+              nombre,
+              correoInst,
+              clave: claveRaw.trim() ? claveRaw : "",
+              idRol: idRolNuevo,
+              activo
+            })
           });
           const data = await res.json();
           if (!res.ok) {
@@ -1075,7 +1615,7 @@
             return;
           }
           formAdminUsuario.reset();
-          if (msgEl) msgEl.textContent = data.mensaje || "Usuario guardado en la base de datos.";
+          if (msgEl) msgEl.textContent = data.mensaje || `Usuario guardado. Contraseña: ${clave}`;
           await cargarAdminUsuariosDB();
         } catch (err) {
           if (msgEl) msgEl.textContent = "Error al guardar usuario: " + err.message;
@@ -1101,7 +1641,7 @@
         cont.innerHTML = lista.map(a => {
           const nombreEscapado = String(a.nombreMateria || "").replace(/'/g, "\\'");
           return `
-            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div class="card-box card-row">
               <div>
                 <strong>${a.nombreMateria}</strong> <span class="status-pill">${a.codigoMateria}</span><br/>
                 <span class="hint">ID: ${a.idAsignatura} | Semestre: ${a.semestre} | Créditos: ${a.creditos}</span>
@@ -1166,9 +1706,12 @@
       });
     }
 
-    renderTutoriasYRecursos();
+    if (idRol === 2 || idRol === 3) {
+      cargarSolicitudesTutor();
+    }
     if (idRol === 3) {
       cargarAdminUsuariosDB();
+      cargarAdminTutorias();
       cargarAdminAsignaturasDB();
     }
 
@@ -1176,17 +1719,21 @@
       cargarPerfil();
       cargarMatches();
       cargarGrupos();
+      cargarTutoriasEstudiante();
       cargarGamificacion();
     }
 
     const guardarPrefBtn = document.getElementById("guardarPrefBtn");
     if (guardarPrefBtn) {
       guardarPrefBtn.addEventListener("click", () => {
+        const temaSeleccionado = document.getElementById("cfgTema").value;
+        const notifSeleccionada = document.getElementById("cfgNotif").value;
+        aplicarTema(temaSeleccionado);
         const pref = {
-          tema: document.getElementById("cfgTema").value,
-          notif: document.getElementById("cfgNotif").value
+          tema: temaSeleccionado,
+          notif: notifSeleccionada
         };
-        localStorage.setItem("unimatch_pref_" + (idUsuarioActual || "anon"), JSON.stringify(pref));
+        localStorage.setItem(clavePreferencias, JSON.stringify(pref));
         document.getElementById("prefEstado").textContent = "Preferencias guardadas en el navegador.";
       });
     }

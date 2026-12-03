@@ -1,3 +1,6 @@
+package util;
+import dto.UsuarioDTO;
+
 public class JsonUtil {
 
     public static String escapar(String valor) {

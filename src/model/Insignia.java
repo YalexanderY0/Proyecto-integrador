@@ -1,3 +1,4 @@
+package model;
 public class Insignia {
     private int idInsignia;
     private String nombreInsignia;

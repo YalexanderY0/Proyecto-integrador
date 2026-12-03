@@ -1,3 +1,6 @@
+package dao;
+
+import config.DatabaseConfig;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +29,12 @@ public class MatchDAO {
             )
             VALUES (?, ?, ?, ?, 'PENDIENTE')
             ON DUPLICATE KEY UPDATE
-                porcentaje_compatibilidad = VALUES(porcentaje_compatibilidad)
+                id_solicitante = VALUES(id_solicitante),
+                porcentaje_compatibilidad = VALUES(porcentaje_compatibilidad),
+                estado = CASE
+                    WHEN estado = 'BLOQUEADO' THEN 'BLOQUEADO'
+                    ELSE 'PENDIENTE'
+                END
             """;
 
         try (Connection conn = DatabaseConfig.getConnection();
@@ -45,8 +53,36 @@ public class MatchDAO {
             throw new IllegalArgumentException("Los IDs de usuario deben ser distintos");
         }
 
+        String estadoNorm = nuevoEstado == null ? "" : nuevoEstado.trim().toUpperCase();
+        if (!List.of("PENDIENTE", "ACEPTADO", "RECHAZADO", "CANCELADO", "BLOQUEADO").contains(estadoNorm)) {
+            throw new IllegalArgumentException("Estado de match no válido: " + nuevoEstado);
+        }
+
         int idMenor = Math.min(usuarioA, usuarioB);
         int idMayor = Math.max(usuarioA, usuarioB);
+
+        if ("BLOQUEADO".equals(estadoNorm)) {
+            String upsertBloqueo = """
+                INSERT INTO MATCH_COMPATIBILIDAD (
+                    id_usuario_1,
+                    id_usuario_2,
+                    id_solicitante,
+                    porcentaje_compatibilidad,
+                    estado
+                )
+                VALUES (?, ?, ?, 0.0, 'BLOQUEADO')
+                ON DUPLICATE KEY UPDATE
+                    id_solicitante = VALUES(id_solicitante),
+                    estado = 'BLOQUEADO'
+                """;
+            try (Connection conn = DatabaseConfig.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(upsertBloqueo)) {
+                ps.setInt(1, idMenor);
+                ps.setInt(2, idMayor);
+                ps.setInt(3, usuarioA);
+                return ps.executeUpdate() > 0;
+            }
+        }
 
         String sql = """
             UPDATE MATCH_COMPATIBILIDAD
@@ -56,9 +92,32 @@ public class MatchDAO {
 
         try (Connection conn = DatabaseConfig.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, nuevoEstado.trim().toUpperCase());
+            ps.setString(1, estadoNorm);
             ps.setInt(2, idMenor);
             ps.setInt(3, idMayor);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean cancelarSolicitud(int idSolicitante, int idDestino) throws SQLException {
+        if (idSolicitante == idDestino) {
+            throw new IllegalArgumentException("Los IDs de usuario deben ser distintos");
+        }
+        int idMenor = Math.min(idSolicitante, idDestino);
+        int idMayor = Math.max(idSolicitante, idDestino);
+
+        String sql = """
+            UPDATE MATCH_COMPATIBILIDAD
+            SET estado = 'CANCELADO'
+            WHERE id_usuario_1 = ? AND id_usuario_2 = ?
+              AND id_solicitante = ? AND estado = 'PENDIENTE'
+            """;
+
+        try (Connection conn = DatabaseConfig.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, idMenor);
+            ps.setInt(2, idMayor);
+            ps.setInt(3, idSolicitante);
             return ps.executeUpdate() > 0;
         }
     }

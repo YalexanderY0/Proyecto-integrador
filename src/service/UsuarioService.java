@@ -1,7 +1,12 @@
+package service;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.SQLException;
+
+import dao.UsuarioDAO;
+import dto.UsuarioDTO;
+import model.Usuario;
 
 public class UsuarioService {
 
@@ -35,16 +40,25 @@ public class UsuarioService {
             throw new IllegalArgumentException("Debes ingresar la contraseña");
         }
 
-        Usuario usuario = usuarioDAO.buscarPorCorreo(correoInst);
+        Usuario usuario = usuarioDAO.buscarPorCorreo(correoInst.trim().toLowerCase());
         if (usuario == null || !usuario.isActivo()) {
             throw new IllegalArgumentException("Usuario no encontrado o inactivo");
         }
 
         String hashIngresado = generarHash(claveIngresada);
-        String hashEsperado = generarHash(CLAVE_ACCESO);
+        String hashAlmacenado = usuario.getContrasenaHash();
 
-        if (!hashIngresado.equals(hashEsperado)) {
-            throw new IllegalArgumentException("Contraseña incorrecta");
+        if (hashAlmacenado != null && !hashAlmacenado.isBlank()) {
+            boolean coincideHash = hashAlmacenado.equalsIgnoreCase(hashIngresado);
+            boolean coincideTextoPlano = hashAlmacenado.equals(claveIngresada);
+            if (!coincideHash && !coincideTextoPlano) {
+                throw new IllegalArgumentException("Contraseña incorrecta");
+            }
+        } else {
+            String hashRespaldo = generarHash(CLAVE_ACCESO);
+            if (!hashIngresado.equals(hashRespaldo)) {
+                throw new IllegalArgumentException("Contraseña incorrecta");
+            }
         }
 
         return UsuarioDTO.desdeUsuario(usuario);

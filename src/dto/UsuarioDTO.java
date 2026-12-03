@@ -1,20 +1,24 @@
+package dto;
+
+import model.Usuario;
+
 public class UsuarioDTO {
-    private int idUsuario;
-    private int idRol;
-    private String nombre;
-    private String correoInst;
-    private int puntos;
-    private int nivel;
-    private boolean activo;
+    private final int idUsuario;
+    private final int idRol;
+    private final String nombre;
+    private final String correoInst;
+    private final int puntos;
+    private final int nivel;
+    private final boolean activo;
 
     public UsuarioDTO(int idUsuario, int idRol, String nombre, String correoInst,
                       int puntos, int nivel, boolean activo) {
         this.idUsuario = idUsuario;
         this.idRol = idRol;
-        this.nombre = nombre;
-        this.correoInst = correoInst;
+        this.nombre = nombre != null ? nombre : "";
+        this.correoInst = correoInst != null ? correoInst : "";
         this.puntos = puntos;
-        this.nivel = nivel;
+        this.nivel = Math.max(1, nivel);
         this.activo = activo;
     }
 

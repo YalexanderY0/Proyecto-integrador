@@ -1,6 +1,11 @@
+package dao; 
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import config.DatabaseConfig;
+import model.Usuario;
 
 public class UsuarioDAO {
 
@@ -26,7 +31,7 @@ public class UsuarioDAO {
 
     public Usuario buscarPorCorreo(String correoInst) throws SQLException {
         String sql = """
-            SELECT id_usuario, id_rol, nombre, correo_inst, puntos, nivel, activo
+            SELECT id_usuario, id_rol, nombre, correo_inst, contrasena_hash, puntos, nivel, activo
             FROM USUARIO
             WHERE correo_inst = ?
             """;
@@ -41,6 +46,7 @@ public class UsuarioDAO {
                         rs.getInt("id_rol"),
                         rs.getString("nombre"),
                         rs.getString("correo_inst"),
+                        rs.getString("contrasena_hash"),
                         rs.getInt("puntos"),
                         rs.getInt("nivel"),
                         rs.getInt("activo") == 1

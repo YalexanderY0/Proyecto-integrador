@@ -52,7 +52,7 @@ Arquitectura y tecnologías
 
 Frontend: HTML5, CSS3 y JavaScript (Vanilla JS) en páginas como login.html y dashboard.html, desplegable en entornos web/estáticos como Netlify. La sesión activa se guarda en sessionStorage bajo la clave unimatch_usuario.
 
-Backend / API REST: Servicio conectado mediante API_BASE_URL (por ejemplo, https://htst658q-8080.use2.devtunnels.ms) para operar sobre los datos persistentes.
+Backend / API REST: Servicio conectado mediante API_BASE_URL (por ejemplo, http://localhost:8080) para operar sobre los datos persistentes.
 
 Base de datos relacional: MySQL (unimatch, motor InnoDB), administrada con MySQL Workbench y control de versiones en GitHub.
 
