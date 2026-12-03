@@ -1,6 +1,13 @@
+
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Scanner;
+
+import config.DatabaseConfig;
+import dao.MatchDAO;
+import dao.UsuarioDAO;
+import model.Usuario;
+import service.CompatibilidadService;
 
 public class App {
 

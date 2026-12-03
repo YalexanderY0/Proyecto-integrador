@@ -343,25 +343,6 @@
       cursor: not-allowed;
     }
 
-    .btn-agregar-cuenta {
-      width: 100%;
-      padding: 10px 14px;
-      margin-top: 10px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
-      color: var(--accent-hover);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-agregar-cuenta:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
     .estado {
       min-height: 20px;
       margin-top: 12px;
@@ -383,6 +364,32 @@
       .form-side {
         padding: 28px 24px 32px;
       }
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .auth-tab.active {
+      background: #ffffff;
+      color: var(--accent-hover);
+      box-shadow: 0 2px 8px rgba(15, 36, 71, 0.08);
     }
   </style>
 </head>
@@ -428,6 +435,11 @@
         <div class="cuentas-lista" id="cuentasGuardadasLista"></div>
       </div>
 
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" role="tab" aria-selected="true">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" role="tab" aria-selected="false">Crear cuenta</button>
+      </div>
+
       <form id="loginForm">
         <div class="field">
           <label for="correo">Correo institucional</label>
@@ -443,8 +455,30 @@
         </div>
 
         <button type="submit" class="btn-login" id="loginBtn">Entrar al panel</button>
-        <button type="button" class="btn-agregar-cuenta" id="agregarCuentaBtn">+ Agregar cuenta</button>
         <p class="estado" id="estadoMsg"></p>
+      </form>
+
+      <form id="registerForm" style="display:none;">
+        <div class="field">
+          <label for="regNombre">Nombre completo</label>
+          <input type="text" id="regNombre" name="regNombre" placeholder="Ej: Ana María López" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="regCorreo">Correo institucional</label>
+          <input type="email" id="regCorreo" name="regCorreo" placeholder="nombre@uniajc.edu.co" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="regClave">Contraseña</label>
+          <div class="input-wrap">
+            <input type="password" id="regClave" name="regClave" placeholder="Mínimo 6 caracteres" required autocomplete="new-password" style="padding-right: 68px;" />
+            <button type="button" class="toggle-pass" id="toggleRegPassBtn">Mostrar</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="registerBtn">Registrar estudiante</button>
+        <p class="estado" id="regEstadoMsg"></p>
       </form>
     </div>
   </div>
@@ -454,11 +488,10 @@
     const correoInput = document.getElementById("correo");
     const claveInput = document.getElementById("clave");
     const togglePassBtn = document.getElementById("togglePassBtn");
-    const agregarCuentaBtn = document.getElementById("agregarCuentaBtn");
     const cuentasBox = document.getElementById("cuentasGuardadasBox");
     const cuentasLista = document.getElementById("cuentasGuardadasLista");
     const estadoMsg = document.getElementById("estadoMsg");
-    const API_BASE_URL = "https://htst658q-8080.use2.devtunnels.ms";
+    const API_BASE_URL = "http://localhost:8080";
 
     togglePassBtn.addEventListener("click", () => {
       const esPassword = claveInput.type === "password";
@@ -508,16 +541,6 @@
         cuentasLista.appendChild(btn);
       });
     }
-
-    agregarCuentaBtn.addEventListener("click", () => {
-      correoInput.value = "";
-      claveInput.value = "";
-      claveInput.type = "password";
-      togglePassBtn.textContent = "Mostrar";
-      estadoMsg.style.color = "#1d5fd6";
-      estadoMsg.textContent = "Ingresa el correo y contraseña de la cuenta que deseas agregar.";
-      correoInput.focus();
-    });
 
     renderCuentasGuardadas();
 
@@ -577,6 +600,101 @@
         estadoMsg.style.color = "#b91c1c";
         estadoMsg.textContent = "No se pudo conectar con el servidor: " + err.message;
         loginBtn.disabled = false;
+      }
+    });
+
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const registerForm = document.getElementById("registerForm");
+    const registerBtn = document.getElementById("registerBtn");
+    const regNombreInput = document.getElementById("regNombre");
+    const regCorreoInput = document.getElementById("regCorreo");
+    const regClaveInput = document.getElementById("regClave");
+    const toggleRegPassBtn = document.getElementById("toggleRegPassBtn");
+    const regEstadoMsg = document.getElementById("regEstadoMsg");
+    const formTitleEl = document.querySelector(".form-side h2");
+    const formSubtitleEl = document.querySelector(".form-side .subtitle");
+
+    function cambiarModoAuth(modoRegistro) {
+      tabLoginBtn.classList.toggle("active", !modoRegistro);
+      tabRegisterBtn.classList.toggle("active", modoRegistro);
+      tabLoginBtn.setAttribute("aria-selected", String(!modoRegistro));
+      tabRegisterBtn.setAttribute("aria-selected", String(modoRegistro));
+
+      form.style.display = modoRegistro ? "none" : "block";
+      registerForm.style.display = modoRegistro ? "block" : "none";
+      cuentasBox.style.display = (!modoRegistro && leerCuentasGuardadas().length > 0) ? "block" : "none";
+
+      if (modoRegistro) {
+        formTitleEl.textContent = "Crear cuenta";
+        formSubtitleEl.textContent = "Regístrate como estudiante con tu correo institucional para guardar tu cuenta en MySQL.";
+        estadoMsg.textContent = "";
+      } else {
+        formTitleEl.textContent = "Iniciar sesión";
+        formSubtitleEl.textContent = "Ingresa con tu correo institucional para acceder a tu panel.";
+        regEstadoMsg.textContent = "";
+      }
+    }
+
+    tabLoginBtn.addEventListener("click", () => cambiarModoAuth(false));
+    tabRegisterBtn.addEventListener("click", () => cambiarModoAuth(true));
+
+    toggleRegPassBtn.addEventListener("click", () => {
+      const esPassword = regClaveInput.type === "password";
+      regClaveInput.type = esPassword ? "text" : "password";
+      toggleRegPassBtn.textContent = esPassword ? "Ocultar" : "Mostrar";
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = regNombreInput.value.trim();
+      const correoInst = regCorreoInput.value.trim().toLowerCase();
+      const clave = regClaveInput.value;
+
+      if (!nombre || !correoInst || !clave) {
+        regEstadoMsg.style.color = "#b91c1c";
+        regEstadoMsg.textContent = "Completa nombre, correo institucional y contraseña.";
+        return;
+      }
+
+      if (clave.length < 6) {
+        regEstadoMsg.style.color = "#b91c1c";
+        regEstadoMsg.textContent = "La contraseña debe tener al menos 6 caracteres.";
+        return;
+      }
+
+      regEstadoMsg.style.color = "#1d5fd6";
+      regEstadoMsg.textContent = "Registrando cuenta en la base de datos...";
+      registerBtn.disabled = true;
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/registro`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre, correoInst, clave })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          regEstadoMsg.style.color = "#b91c1c";
+          regEstadoMsg.textContent = data.error || "No se pudo completar el registro.";
+          registerBtn.disabled = false;
+          return;
+        }
+
+        guardarCuentaReciente(correoInst, nombre);
+        registerForm.reset();
+        registerBtn.disabled = false;
+        cambiarModoAuth(false);
+        correoInput.value = correoInst;
+        claveInput.value = "";
+        claveInput.focus();
+        estadoMsg.style.color = "#15803d";
+        estadoMsg.textContent = data.mensaje || "Cuenta creada con rol Estudiante. Ya puedes iniciar sesión.";
+      } catch (err) {
+        regEstadoMsg.style.color = "#b91c1c";
+        regEstadoMsg.textContent = "No se pudo conectar con el servidor: " + err.message;
+        registerBtn.disabled = false;
       }
     });
   </script>

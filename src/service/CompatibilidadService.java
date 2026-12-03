@@ -1,4 +1,9 @@
+package service;
+
 import java.sql.SQLException;
+
+import dao.MatchDAO;
+import model.Usuario;
 
 public class CompatibilidadService {
 
