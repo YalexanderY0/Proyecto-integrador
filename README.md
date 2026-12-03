@@ -1,6 +1,6 @@
 UniMatch Zurvival
 
-"Encuentra personas que te ayuden a sobrevivir el semestre"
+"Encuentra personas que te ayudarán a sobrevivir el semestre"
 
 Plataforma web académica orientada a fortalecer el aprendizaje colaborativo y la creación de redes de apoyo entre estudiantes universitarios mediante un sistema de compatibilidad (match) basado en asignaturas, habilidades, disponibilidad horaria y metas de estudio, integrado con grupos de estudio, chat, gestión de tutorías/recursos y gamificación.
 
@@ -46,13 +46,13 @@ Incluye todas las secciones y permisos del Estudiante y del Tutor.
 
 Moderación de usuarios: creación o actualización de cuentas, cambio de roles (1, 2, 3), activación/inactivación (activo = 1 o 0) y eliminación de registros en la base de datos.
 
-Catálogo y supervisión: gestión de asignaturas del catálogo (codigo_materia, nombre_materia, semestre, creditos) y supervisión general.
+Catálogo y supervisión: gestión de asignaturas del catálogo (codigo_materia, nombre_materia, semestre, créditos) y supervisión general.
 
 Arquitectura y tecnologías
 
-Frontend: HTML5, CSS3 y JavaScript (Vanilla JS) en páginas como login.html y dashboard.html, desplegable en entornos web/estáticos como Netlify. La sesión activa se guarda en sessionStorage bajo la clave unimatch_usuario.
+Frontend: HTML5, CSS3 y JavaScript (Vanilla JS) en páginas como login.html y Dashboard.html, desplegables en entornos web/estáticos como Netlify. La sesión activa se guarda en sessionStorage bajo la clave unimatch_usuario.
 
-Backend / API REST: Servicio conectado mediante API_BASE_URL (por ejemplo, http://localhost:8080) para operar sobre los datos persistentes.
+Backend / API REST: Servicio conectado mediante API_BASE_URL (por ejemplo, https://htst658q-8080.use2.devtunnels.ms ) para operar sobre los datos persistentes.
 
 Base de datos relacional: MySQL (unimatch, motor InnoDB), administrada con MySQL Workbench y control de versiones en GitHub.
 
@@ -72,28 +72,15 @@ Ejemplo de sentencias CRUD en MySQL
 
 USE unimatch;
 
--- CREATE: Registrar un usuario
-INSERT INTO USUARIO (nombre, correo_inst, contrasena_hash, id_rol, activo)
-VALUES ('Deiby Velasco', 'dvelasco@uniajc.edu.co', '$2b$12$e8374d6c827364e82d712e', 1, 1);
+-- CREAR: Registrar un usuario INSERT INTO USUARIO (nombre, correo_inst, contrasena_hash, id_rol, activo) VALUES ('Deiby Velasco', ' dvelasco@uniajc.edu.co ', '$2b$12$e8374d6c827364e82d712e', 1, 1);
 
--- READ: Consultar usuario y perfil académico
-SELECT u.id_usuario, u.nombre, u.correo_inst, u.id_rol, u.puntos, u.nivel, u.activo,
-       p.carrera, p.semestre, p.biografia
-FROM USUARIO u
-LEFT JOIN PERFIL_ACADEMICO p ON u.id_usuario = p.id_usuario
-WHERE u.correo_inst = 'dvelasco@uniajc.edu.co';
+-- LEER: Consultar usuario y perfil académico SELECCIONAR u.id_usuario, u.nombre, u.correo_inst, u.id_rol, u.puntos, u.nivel, u.activo, p.carrera, p.semestre, p.biografia DESDE USUARIO u IZQUIERDO UNIRSE A PERFIL_ACADEMICO p ON u.id_usuario = p.id_usuario DONDE u.correo_inst = ' dvelasco@uniajc.edu.co ';
 
--- UPDATE: Actualizar rol o puntaje/nivel
-UPDATE USUARIO
-SET id_rol = 3, puntos = 25, nivel = 2
-WHERE correo_inst = 'dvelasco@uniajc.edu.co';
+-- ACTUALIZACIÓN: Actualizar rol o puntaje/nivel ACTUALIZACIÓN USUARIO SET id_rol = 3, puntos = 25, nivel = 2 WHERE correo_inst = ' dvelasco@uniajc.edu.co ';
 
--- DELETE: Eliminar un grupo de estudio creado por su líder
-DELETE FROM GRUPO_ESTUDIO
-WHERE id_grupo = 1 AND id_lider = 1;
+-- DELETE: Eliminar un grupo de estudio creado por su líder DELETE FROM GRUPO_ESTUDIO WHERE id_grupo = 1 AND id_lider = 1;
 
-
-Endpoints consumidos por el panel
+Puntos finales consumidos por el panel
 
 Perfil: GET /api/perfil?idUsuario=..., PUT /api/perfil
 
@@ -125,8 +112,8 @@ Roles y sesión:
 
 Verifica los valores de id_rol (1 = Estudiante, 2 = Tutor, 3 = Administrador) en la tabla USUARIO.
 
-Cada vez que cambie el rol de un usuario en MySQL, cierra sesión y vuelve a iniciar sesión para actualizar sessionStorage.
+Cada vez que cambia el rol de un usuario en MySQL, cierra sesión y vuelve a iniciar sesión para actualizar sessionStorage.
 
 Frontend:
 
-Publica los archivos de interfaz (login.html, dashboard.html y recursos estáticos) en tu servidor o en Netlify.
+Publica los archivos de interfaz (login.html, Dashboard.html y recursos estáticos) en tu servidor o en Netlify.
